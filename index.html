@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#242329" />
+  <title>結晶 Crystallize — Prototype 01</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">A SMALL LIFE SIMULATION</p>
+        <h1>結晶 <span>CRYSTALLIZE</span></h1>
+      </div>
+      <div class="day-card"><span>DAY</span><strong id="day">01</strong></div>
+    </header>
+
+    <section class="scene" aria-label="孩子所在的房間">
+      <div class="scene-window"><span></span><span></span><span></span></div>
+      <div class="scene-caption" id="sceneCaption">早晨的光落在地板上。</div>
+      <div class="child-wrap">
+        <div class="child-shadow"></div>
+        <div class="child" id="child" aria-label="孩子的角色">
+          <div class="ear ear-left"></div><div class="ear ear-right"></div>
+          <div class="head">
+            <div class="hair"></div>
+            <div class="eye eye-left"></div><div class="eye eye-right"></div>
+            <div class="cheek cheek-left"></div><div class="cheek cheek-right"></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="body"><div class="arm arm-left"></div><div class="arm arm-right"></div></div>
+          <div class="leg leg-left"></div><div class="leg leg-right"></div>
+          <div class="holes" id="holes"></div>
+        </div>
+      </div>
+      <div class="child-name">小小的孩子</div>
+    </section>
+
+    <section class="dialogue panel">
+      <div class="speaker">孩子</div>
+      <p id="dialogue">「早安！今天也一起吃早餐吧。」</p>
+    </section>
+
+    <section class="status-grid">
+      <article class="panel status-card">
+        <div class="card-heading"><span>PLAYER / 玩家</span><span class="tiny-icon">YOU</span></div>
+        <div class="stat-row"><span>生命</span><strong id="playerHpText">80 / 100</strong></div>
+        <div class="bar"><div id="playerHpBar" class="fill hp-fill" style="width:80%"></div></div>
+        <div class="stat-row"><span>飽食</span><strong id="playerSatText">55 / 100</strong></div>
+        <div class="bar"><div id="playerSatBar" class="fill sat-fill" style="width:55%"></div></div>
+      </article>
+      <article class="panel status-card">
+        <div class="card-heading"><span>CHILD / 孩子</span><span class="tiny-icon">CARE</span></div>
+        <div class="stat-row"><span>生命</span><strong id="childHpText">100 / 100</strong></div>
+        <div class="bar"><div id="childHpBar" class="fill hp-fill" style="width:100%"></div></div>
+        <div class="stat-row"><span>飽食</span><strong id="childSatText">45 / 100</strong></div>
+        <div class="bar"><div id="childSatBar" class="fill sat-fill" style="width:45%"></div></div>
+        <div class="stat-row crystal-row"><span>結晶</span><strong id="crystalText">0 / 100</strong></div>
+        <div class="bar"><div id="crystalBar" class="fill crystal-fill" style="width:0%"></div></div>
+      </article>
+    </section>
+
+    <section class="panel resources">
+      <div><span class="resource-label">持有金錢</span><strong><span id="money">10</span> <small>元</small></strong></div>
+      <div><span class="resource-label">已生成結晶</span><strong><span id="totalCrystals">0</span> <small>枚</small></strong></div>
+      <div><span class="resource-label">結晶庫存</span><strong><span id="inventory">0</span> <small>枚</small></strong></div>
+    </section>
+
+    <section class="actions">
+      <h2>今日行動</h2>
+      <div class="action-grid">
+        <button id="feedChild" class="action-button"><span>🍲</span><b>餵孩子</b><small>孩子飽食 +30</small></button>
+        <button id="feedSelf" class="action-button"><span>🥣</span><b>自己吃飯</b><small>玩家飽食 +30</small></button>
+        <button id="rest" class="action-button"><span>🌙</span><b>休息</b><small>雙方恢復少量生命</small></button>
+        <button id="sell" class="action-button"><span>💎</span><b>出售結晶</b><small>每枚換取 8 元</small></button>
+      </div>
+      <p class="hint" id="actionHint">每次行動都會經過一段時間。記得照顧好兩個人。</p>
+    </section>
+
+    <section class="panel log-panel">
+      <div class="log-heading"><h2>生活紀錄</h2><button id="reset" class="text-button">重新開始</button></div>
+      <ul id="log"><li>新的一天開始了。</li></ul>
+    </section>
+    <footer>PROTOTYPE 01 · 一個關於生存與代價的故事</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
